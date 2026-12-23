@@ -1,7 +1,7 @@
 short_name = "inventory-system"
 name = "Inventory System"
 major = 2
-minor = 13
+minor = 14
 patch = 0
 status = "dev"
 module_config = ""
