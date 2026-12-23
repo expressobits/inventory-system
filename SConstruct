@@ -35,6 +35,10 @@ Run the following command to download godot-cpp:
     git submodule update --init --recursive""")
     sys.exit(1)
 
+# Oldest Godot version supported by the builds. Newer versions are forward compatible.
+if env.get("api_version") is None:
+    env["api_version"] = "4.5"
+
 env = SConscript("godot-cpp/SConstruct", {"env": env, "customs": customs})
 
 env.Append(CPPPATH=["src/"])

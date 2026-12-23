@@ -31,7 +31,7 @@
 		<member name="item_properties" type="Dictionary" setter="set_item_properties" getter="get_item_properties" default="{}">
 			Defines properties for items that contain this category. Added automatically when [member ItemDefinition.categories] is set.
 		</member>
-		<member name="name" type="String" setter="set_name" getter="get_name" default="&quot;&quot;">
+		<member name="name" type="String" setter="set_display_name" getter="get_display_name" default="&quot;&quot;">
 			Name of category.
 		</member>
 	</members>

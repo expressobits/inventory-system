@@ -9,6 +9,8 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # set BITS=32|64
 
 set(GODOTCPP_USE_HOT_RELOAD ON CACHE BOOL "Enable hot reload for godot-cpp")
+# Oldest Godot version supported by the builds. Newer versions are forward compatible.
+set(GODOTCPP_API_VERSION "4.5" CACHE STRING "Godot API version to target")
 add_subdirectory(godot-cpp)
 
 set(LIBRARY_TARGET "${PROJECT_NAME}")

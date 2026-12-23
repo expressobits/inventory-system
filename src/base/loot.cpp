@@ -6,8 +6,9 @@ void Loot::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_items"), &Loot::get_items);
 	ClassDB::bind_method(D_METHOD("set_id", "id"), &Loot::set_id);
 	ClassDB::bind_method(D_METHOD("get_id"), &Loot::get_id);
-	ClassDB::bind_method(D_METHOD("set_name", "name"), &Loot::set_name);
-	ClassDB::bind_method(D_METHOD("get_name"), &Loot::get_name);
+	// Not bound as "set_name"/"get_name": Resource already has them, and Godot 4.8+ rejects methods that shadow a base class.
+	ClassDB::bind_method(D_METHOD("set_display_name", "name"), &Loot::set_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &Loot::get_name);
 	ClassDB::bind_method(D_METHOD("set_min_rolls", "min_rolls"), &Loot::set_min_rolls);
 	ClassDB::bind_method(D_METHOD("get_min_rolls"), &Loot::get_min_rolls);
 	ClassDB::bind_method(D_METHOD("set_max_rolls", "max_rolls"), &Loot::set_max_rolls);
@@ -21,7 +22,7 @@ void Loot::_bind_methods() {
 
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "items", PROPERTY_HINT_ARRAY_TYPE, "LootItem"), "set_items", "get_items");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "id"), "set_id", "get_id");
-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_name", "get_name");
+	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_display_name", "get_display_name");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "min_rolls"), "set_min_rolls", "get_min_rolls");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "max_rolls"), "set_max_rolls", "get_max_rolls");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "none_weight"), "set_none_weight", "get_none_weight");

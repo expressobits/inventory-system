@@ -202,7 +202,7 @@ void CraftStationTypesEditor::_on_items_popup_menu_id_pressed(int id) {
 void CraftStationTypesEditor::_on_craft_station_type_editor_changed(const Ref<CraftStationType>& craft_station_type) {
 	// Update the list when craft station type changes
 	if (inventory_item_list_editor) {
-		int current_index = inventory_item_list_editor->get_index_of_item_id(craft_station_type->get_id());
+		int current_index = inventory_item_list_editor->get_index_of_item(craft_station_type);
 		if (current_index >= 0) {
 			inventory_item_list_editor->update_item(current_index);
 		}

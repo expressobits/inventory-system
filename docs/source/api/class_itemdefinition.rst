@@ -195,8 +195,8 @@ Maximum stackable item in an inventory, only used if :ref:`can_stack<class_ItemD
 
 .. rst-class:: classref-property-setget
 
-- |void| **set_name**\ (\ value\: ``String``\ )
-- ``String`` **get_name**\ (\ )
+- |void| **set_display_name**\ (\ value\: ``String``\ )
+- ``String`` **get_display_name**\ (\ )
 
 Name of the item to be displayed in the UI e.g.
 

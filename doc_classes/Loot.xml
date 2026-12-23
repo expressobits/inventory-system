@@ -50,7 +50,7 @@
 		<member name="min_rolls" type="int" setter="set_min_rolls" getter="get_min_rolls" default="1">
 			Minimum number of rolls when generating random items. Combined with max_rolls to define a range for random roll count generation. Must be at least 1. For fixed roll counts, set this equal to max_rolls.
 		</member>
-		<member name="name" type="String" setter="set_name" getter="get_name" default="&quot;&quot;">
+		<member name="name" type="String" setter="set_display_name" getter="get_display_name" default="&quot;&quot;">
 			Optional name for this loot table, useful for identification and organization in the inventory database.
 		</member>
 		<member name="none_weight" type="float" setter="set_none_weight" getter="get_none_weight" default="0.0">

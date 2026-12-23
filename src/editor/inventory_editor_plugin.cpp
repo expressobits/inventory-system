@@ -634,7 +634,7 @@ void InventoryEditor::_save_file() {
 	
 	ResourceSaver::get_singleton()->save(database, database_path);
 	if (editor_plugin) {
-		editor_plugin->get_editor_interface()->get_resource_filesystem()->scan();
+		editor_plugin->get_editor_interface()->get_resource_filesystem()->update_file(database_path);
 	}
 }
 
@@ -646,7 +646,7 @@ void InventoryEditor::_save_file_as(const String &p_path) {
 	database_path = p_path;
 	ResourceSaver::get_singleton()->save(database, database_path);
 	if (editor_plugin) {
-		editor_plugin->get_editor_interface()->get_resource_filesystem()->scan();
+		editor_plugin->get_editor_interface()->get_resource_filesystem()->update_file(database_path);
 	}
 	title_label->set_text(p_path);
 }
@@ -1089,7 +1089,10 @@ void InventoryEditorPlugin::_make_visible(bool p_visible) {
 void InventoryEditorPlugin::_edit(Object *p_object) {
 	Ref<InventoryDatabase> database = Object::cast_to<InventoryDatabase>(p_object);
 	if (database.is_valid() && inventory_editor) {
-		inventory_editor->edit_database(database);
+		// Pass the path along, otherwise nothing edited in the panel is ever saved.
+		// Databases embedded in another resource or scene ("::") cannot be saved on their own.
+		String path = database->get_path();
+		inventory_editor->edit_database(database, path.contains("::") ? String() : path);
 	}
 }
 

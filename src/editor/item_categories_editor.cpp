@@ -202,7 +202,7 @@ void ItemCategoriesEditor::_on_items_popup_menu_id_pressed(int id) {
 void ItemCategoriesEditor::_on_item_category_editor_changed(const Ref<ItemCategory>& item_category) {
 	// Update the list when item category changes
 	if (inventory_item_list_editor) {
-		int current_index = inventory_item_list_editor->get_index_of_item_id(item_category->get_id());
+		int current_index = inventory_item_list_editor->get_index_of_item(item_category);
 		if (current_index >= 0) {
 			inventory_item_list_editor->update_item(current_index);
 		}

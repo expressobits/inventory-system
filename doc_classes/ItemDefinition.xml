@@ -46,7 +46,7 @@
 		<member name="max_stack" type="int" setter="set_max_stack" getter="get_max_stack" default="0">
 			Maximum stackable item in an inventory, only used if [member can_stack] is active.
 		</member>
-		<member name="name" type="String" setter="set_name" getter="get_name" default="&quot;&quot;">
+		<member name="name" type="String" setter="set_display_name" getter="get_display_name" default="&quot;&quot;">
 			Name of the item to be displayed in the UI e.g.
 		</member>
 		<member name="properties" type="Dictionary" setter="set_properties" getter="get_properties" default="{}">

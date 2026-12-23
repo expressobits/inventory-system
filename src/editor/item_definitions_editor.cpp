@@ -218,7 +218,7 @@ void ItemDefinitionsEditor::_on_items_popup_menu_id_pressed(int id) {
 
 void ItemDefinitionsEditor::_on_item_editor_changed(const Ref<ItemDefinition>& item_definition) {
 	if (inventory_item_list_editor) {
-		int index = inventory_item_list_editor->get_index_of_item_id(item_definition->get_id());
+		int index = inventory_item_list_editor->get_index_of_item(item_definition);
 		if (index > -1) {
 			inventory_item_list_editor->update_item(index);
 			emit_signal("data_changed");

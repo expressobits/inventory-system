@@ -61,7 +61,7 @@ public:
 	void load_items(const Array &p_items);
 	void add_item(const Variant &p_item);
 	void clear_items();
-	int get_index_of_item_id(const String &p_id);
+	int get_index_of_item(const Variant &p_item) const;
 	void select_item(const Variant &p_item);
 	void update_item(int p_index);
 

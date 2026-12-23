@@ -45,7 +45,6 @@ void ItemDefinitionEditor::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("_on_custom_properties_changed"), &ItemDefinitionEditor::_on_custom_properties_changed);
 
 	// Public methods
-	ClassDB::bind_method(D_METHOD("set_editor_plugin", "editor_plugin"), &ItemDefinitionEditor::set_editor_plugin);
 	ClassDB::bind_method(D_METHOD("load_item", "item", "database"), &ItemDefinitionEditor::load_item);
 	ClassDB::bind_method(D_METHOD("reload_item"), &ItemDefinitionEditor::reload_item);
 

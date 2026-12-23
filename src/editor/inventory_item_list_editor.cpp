@@ -176,19 +176,14 @@ void InventoryItemListEditor::_update_item(int p_index) {
 	}
 }
 
-int InventoryItemListEditor::get_index_of_item_id(const String &p_id) {
+int InventoryItemListEditor::get_index_of_item(const Variant &p_item) const {
+	// Compare by object, since several new items can share the same empty id.
+	Object *target = p_item;
+	if (!target) return -1;
+
 	for (int i = 0; i < item_list_handler.size(); i++) {
 		Object *obj = item_list_handler[i];
-		if (!obj) continue;
-		
-		String id;
-		if (obj->has_method("get_id")) {
-			id = obj->call("get_id");
-		} else if (obj->get("id").get_type() == Variant::STRING) {
-			id = obj->get("id");
-		}
-		
-		if (id == p_id) {
+		if (obj == target) {
 			return i;
 		}
 	}
@@ -196,17 +191,7 @@ int InventoryItemListEditor::get_index_of_item_id(const String &p_id) {
 }
 
 void InventoryItemListEditor::select_item(const Variant &p_item) {
-	Object *obj = p_item;
-	if (!obj) return;
-	
-	String id;
-	if (obj->has_method("get_id")) {
-		id = obj->call("get_id");
-	} else if (obj->get("id").get_type() == Variant::STRING) {
-		id = obj->get("id");
-	}
-	
-	int index = get_index_of_item_id(id);
+	int index = get_index_of_item(p_item);
 	if (index >= 0 && item_list) {
 		item_list->select(index);
 	}

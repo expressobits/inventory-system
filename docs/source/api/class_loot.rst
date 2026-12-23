@@ -129,8 +129,8 @@ Minimum number of rolls when generating random items. Combined with max_rolls to
 
 .. rst-class:: classref-property-setget
 
-- |void| **set_name**\ (\ value\: ``String``\ )
-- ``String`` **get_name**\ (\ )
+- |void| **set_display_name**\ (\ value\: ``String``\ )
+- ``String`` **get_display_name**\ (\ )
 
 Optional name for this loot table, useful for identification and organization in the inventory database.
 

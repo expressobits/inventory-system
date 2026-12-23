@@ -8,8 +8,9 @@ using namespace godot;
 void ItemCategory::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_id", "id"), &ItemCategory::set_id);
 	ClassDB::bind_method(D_METHOD("get_id"), &ItemCategory::get_id);
-	ClassDB::bind_method(D_METHOD("set_name", "name"), &ItemCategory::set_name);
-	ClassDB::bind_method(D_METHOD("get_name"), &ItemCategory::get_name);
+	// Not bound as "set_name"/"get_name": Resource already has them, and Godot 4.8+ rejects methods that shadow a base class.
+	ClassDB::bind_method(D_METHOD("set_display_name", "name"), &ItemCategory::set_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &ItemCategory::get_name);
 	ClassDB::bind_method(D_METHOD("set_color", "color"), &ItemCategory::set_color);
 	ClassDB::bind_method(D_METHOD("get_color"), &ItemCategory::get_color);
 	ClassDB::bind_method(D_METHOD("set_icon", "icon"), &ItemCategory::set_icon);
@@ -20,7 +21,7 @@ void ItemCategory::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_item_dynamic_properties"), &ItemCategory::get_item_dynamic_properties);
 	ClassDB::bind_method(D_METHOD("get_code"), &ItemCategory::get_code);
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "id"), "set_id", "get_id");
-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_name", "get_name");
+	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_display_name", "get_display_name");
 	ADD_PROPERTY(PropertyInfo(Variant::COLOR, "color"), "set_color", "get_color");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "icon", PROPERTY_HINT_RESOURCE_TYPE, "Texture2D"), "set_icon", "get_icon");
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "item_properties"), "set_item_properties", "get_item_properties");

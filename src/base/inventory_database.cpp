@@ -227,7 +227,8 @@ bool InventoryDatabase::has_item_category_id(String id) const {
 }
 
 bool InventoryDatabase::has_item_id(String id) const {
-	return items_cache.has(id);
+	// Do not use items_cache here: ids can change after the cache was built (e.g. in the editor).
+	return get_item(id).is_valid();
 }
 
 bool InventoryDatabase::has_item_name(String name) const {

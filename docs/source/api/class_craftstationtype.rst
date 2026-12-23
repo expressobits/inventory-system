@@ -90,8 +90,8 @@ Station type icon.
 
 .. rst-class:: classref-property-setget
 
-- |void| **set_name**\ (\ value\: ``String``\ )
-- ``String`` **get_name**\ (\ )
+- |void| **set_display_name**\ (\ value\: ``String``\ )
+- ``String`` **get_display_name**\ (\ )
 
 Station type name.
 

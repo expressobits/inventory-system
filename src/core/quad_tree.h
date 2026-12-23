@@ -1,6 +1,7 @@
 #ifndef QUAD_TREE_CLASS_H
 #define QUAD_TREE_CLASS_H
 
+#include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 
 using namespace godot;

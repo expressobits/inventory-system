@@ -22,8 +22,9 @@ void ItemDefinition::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_can_stack"), &ItemDefinition::get_can_stack);
 	ClassDB::bind_method(D_METHOD("set_max_stack", "max_stack"), &ItemDefinition::set_max_stack);
 	ClassDB::bind_method(D_METHOD("get_max_stack"), &ItemDefinition::get_max_stack);
-	ClassDB::bind_method(D_METHOD("set_name", "name"), &ItemDefinition::set_name);
-	ClassDB::bind_method(D_METHOD("get_name"), &ItemDefinition::get_name);
+	// Not bound as "set_name"/"get_name": Resource already has them, and Godot 4.8+ rejects methods that shadow a base class.
+	ClassDB::bind_method(D_METHOD("set_display_name", "name"), &ItemDefinition::set_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &ItemDefinition::get_name);
 	ClassDB::bind_method(D_METHOD("set_icon", "icon"), &ItemDefinition::set_icon);
 	ClassDB::bind_method(D_METHOD("get_icon"), &ItemDefinition::get_icon);
 	ClassDB::bind_method(D_METHOD("set_weight", "weight"), &ItemDefinition::set_weight);
@@ -43,7 +44,7 @@ void ItemDefinition::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "id"), "set_id", "get_id");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "can_stack"), "set_can_stack", "get_can_stack");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "max_stack"), "set_max_stack", "get_max_stack");
-	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_name", "get_name");
+	ADD_PROPERTY(PropertyInfo(Variant::STRING, "name"), "set_display_name", "get_display_name");
 	ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "icon", PROPERTY_HINT_RESOURCE_TYPE, "Texture2D"), "set_icon", "get_icon");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "weight"), "set_weight", "get_weight");
 	ADD_PROPERTY(PropertyInfo(Variant::VECTOR2I, "size"), "set_size", "get_size");

@@ -195,7 +195,7 @@ void LootsEditor::_on_items_popup_menu_id_pressed(int id) {
 
 void LootsEditor::_on_loot_editor_changed(const Ref<Loot>& loot) {
 	if (inventory_item_list_editor) {
-		int index = inventory_item_list_editor->get_index_of_item_id(loot->get_id());
+		int index = inventory_item_list_editor->get_index_of_item(loot);
 		if (index > -1) {
 			inventory_item_list_editor->update_item(index);
 			emit_signal("data_changed");
